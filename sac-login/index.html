@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicio de Autenticación Centralizado (SAC)</title>
+  <link rel="icon" type="image/png" href="img/logo-uca-pie.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <img src="img/logo-uca.png" alt="Universidad Centroamericana José Simeón Cañas" class="cabecera__logo">
+  </header>
+
+  <div class="banda">
+    <h1 class="banda__titulo">Servicio de Autenticación Centralizado (SAC)</h1>
+  </div>
+
+  <main class="contenido">
+
+    <section class="acceso" aria-labelledby="acceso-titulo">
+      <h2 class="acceso__titulo" id="acceso-titulo">Introduzca su Usuario y Contraseña.</h2>
+
+      <form class="formulario" id="form-login" action="#" method="post" novalidate>
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <div class="campo">
+          <label for="usuario"><u>U</u>suario:</label>
+          <input type="text" id="usuario" name="usuario" autocomplete="username" accesskey="u">
+        </div>
+
+        <div class="campo">
+          <label for="clave"><u>C</u>ontraseña:</label>
+          <input type="password" id="clave" name="clave" autocomplete="current-password" accesskey="c">
+        </div>
+
+        <div class="aviso">
+          <input type="checkbox" id="aviso" name="aviso">
+          <label for="aviso"><u>A</u>visarme antes de abrir sesión en otros sitios.</label>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="acciones__enviar">INICIAR SESIÓN</button>
+          <button type="reset" class="acciones__limpiar">limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="informacion">
+      <p class="informacion__alerta">
+        Por razones de seguridad, por favor cierre su sesión y su navegador web cuando haya terminado de acceder a los servicios que requieren autenticación.
+      </p>
+
+      <ul class="enlaces">
+        <li>
+          <img src="img/icono-buscar.png" alt="" width="27" height="27">
+          <a href="#">Preguntas frecuentes de ESTUDIANTES.</a>
+        </li>
+        <li>
+          <img src="img/icono-buscar.png" alt="" width="27" height="27">
+          <a href="#">Preguntas frecuentes de empleados.</a>
+        </li>
+        <li>
+          <img src="img/icono-inicio.png" alt="" width="27" height="27">
+          <a href="#">Para regresar a la página principal haga clic aquí.</a>
+        </li>
+      </ul>
+
+      <div class="idioma">
+        <p>Seleccione Idioma:</p>
+        <a href="#">Español</a><span aria-hidden="true">|</span><a href="#">English</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="pie__institucion">
+      <img src="img/logo-uca-pie.png" alt="" width="32" height="34">
+      <p>
+        Universidad Centroamericana José Simeón Cañas<br>
+        El Salvador, Centroamérica
+      </p>
+    </div>
+    <img src="img/jasig.png" alt="JASIG" class="pie__jasig">
+  </footer>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

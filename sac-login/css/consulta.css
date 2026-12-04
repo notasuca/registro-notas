@@ -1,0 +1,307 @@
+/* ===== Consultar notas ===== */
+:root {
+  --azul-titulo: #3b86c2;
+  --azul-panel: #317ecc;
+  --fondo-aviso: #d9edf6;
+  --borde-aviso: #cde2e7;
+  --texto-aviso: #3a5d6e;
+  --fondo-tabla-cab: #f2f2f2;
+  --borde-tabla: #e4e4e4;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+/* ----- Migas con dos niveles ----- */
+.migas a:not(.migas__inicio) { color: #333333; }
+.migas__inicio { display: inline-flex; color: #333333; }
+.migas__separador { color: var(--texto-suave); }
+
+/* ----- Título ----- */
+.consulta__titulo {
+  margin: 8px 0 0 2px;
+  padding-bottom: 12px;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--azul-titulo);
+  border-bottom: 1px solid #eeeeee;
+}
+
+/* ----- Estudiante ----- */
+.estudiante { margin: 16px 0 0 -3px; }
+
+.estudiante__nombre {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--azul-titulo);
+}
+
+.estudiante__periodo {
+  width: 183px;
+  height: 24px;
+  padding: 0 4px;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--texto);
+  background: #ffffff;
+  border: 1px solid #c8c8c8;
+  border-radius: 2px;
+}
+
+/* ----- Aviso informativo ----- */
+.aviso-info {
+  margin: 12px -2px 0 -3px;
+  padding: 8px 6px 8px 6px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--texto-aviso);
+  background: var(--fondo-aviso);
+  border: 1px solid var(--borde-aviso);
+}
+
+.aviso-info p { margin: 0; }
+
+.aviso-info strong { color: #2c4f60; font-weight: 600; }
+
+.icono-aviso {
+  display: inline-block;
+  margin-right: 3px;
+  vertical-align: -1px;
+  color: #3d4a52;
+}
+
+.ico { font-size: 12px; font-weight: 700; }
+.ico--verde { color: #3a9d3a; }
+.ico--azul { color: #5e8fb3; }
+.ico--rojo { color: #d9372b; }
+.ico--naranja { color: #f08a24; }
+
+/* ----- Profesor y materia ----- */
+.materia {
+  margin: 34px -2px 0 -3px;
+  padding: 7px 0 8px 15px;
+  font-size: 11px;
+  background: #f5f5f5;
+}
+
+.materia__datos {
+  display: grid;
+  grid-template-columns: 261px 1fr;
+  gap: 3px 0;
+  margin: 0;
+}
+
+.materia__datos dt { color: #3d4142; }
+
+.materia__datos dd {
+  margin: 0;
+  font-weight: 600;
+  color: #2f2f2f;
+}
+
+.materia__planificacion {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  color: var(--azul-enlace);
+  text-decoration: none;
+}
+
+.materia__planificacion:hover { text-decoration: underline; }
+
+/* ----- Evaluaciones ----- */
+.evaluaciones { margin: 17px -3px 0 -3px; }
+
+.evaluaciones__encabezado { margin: 0; }
+
+.evaluaciones__boton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 34px;
+  padding: 0 14px 0 7px;
+  font-family: inherit;
+  font-size: 12px;
+  color: #ffffff;
+  text-align: left;
+  background: var(--azul-panel);
+  border: 0;
+  cursor: pointer;
+}
+
+.evaluaciones__boton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+.evaluaciones__flecha { transition: transform 0.15s ease; }
+
+.evaluaciones__boton[aria-expanded="false"] .evaluaciones__flecha {
+  transform: rotate(180deg);
+}
+
+#cuerpo-evaluaciones[hidden] { display: none; }
+
+/* ----- Tabla ----- */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11px;
+  color: #333333;
+}
+
+.col-evaluacion { width: 45.5%; }
+.col-ponderacion { width: 10.5%; }
+.col-fecha { width: 13.5%; }
+.col-nota { width: 30.5%; }
+
+.tabla thead th {
+  height: 34px;
+  padding: 0 5px;
+  font-weight: 400;
+  text-align: left;
+  color: #444444;
+  background: linear-gradient(#f8f8f9, #eeeeee);
+  border-left: 1px solid var(--borde-tabla);
+}
+
+.tabla thead th:first-child { border-left: 0; }
+
+.tabla__filtros td {
+  height: 26px;
+  padding: 0 0 0 5px;
+  background: #eef3f9;
+  border-left: 1px solid var(--borde-tabla);
+  border-bottom: 1px solid var(--borde-tabla);
+}
+
+.tabla__filtros td:first-child { border-left: 0; }
+
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filtro input {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 4px;
+  font-family: inherit;
+  font-size: 11px;
+  background: #ffffff;
+  border: 1px solid #cfcfcf;
+}
+
+.filtro input:focus {
+  outline: 2px solid var(--azul-panel);
+  outline-offset: -1px;
+}
+
+.filtro__limpiar {
+  width: 22px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2c6eb5;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.tabla tbody td {
+  height: 27px;
+  padding: 0 5px;
+  border-left: 1px solid var(--borde-tabla);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.tabla tbody td:first-child { border-left: 0; }
+
+.tabla tbody tr:hover { background: #f7fbff; }
+
+.tabla tbody tr[hidden] { display: none; }
+
+.tabla__final > * {
+  height: 24px;
+  padding: 0 3px;
+  font-weight: 400;
+  text-align: left;
+  border-top: 1px solid #333333;
+}
+
+.tabla__final td:nth-child(2),
+.tabla__final th {
+  border-left: 1px solid #333333;
+}
+
+.tabla__final td:last-child {
+  border-left: 1px solid #333333;
+  border-right: 1px solid #333333;
+}
+
+.tabla__final td:first-child { border-top-color: #333333; }
+
+/* ----- Filas alternas y subevaluaciones ----- */
+.tabla tbody tr:nth-child(even) { background: #f9f9f9; }
+
+.tabla tbody tr:hover { background: #f1f7fd; }
+
+.fila--sub td:nth-child(1) { padding-left: 27px; }
+.fila--sub td:nth-child(2),
+.fila--sub td:nth-child(4) { padding-left: 28px; }
+
+/* ----- Pie de la tabla ----- */
+.evaluaciones__pie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #eff2f7;
+}
+
+.evaluaciones__separador {
+  width: 1px;
+  height: 14px;
+  background: #d5d9e0;
+}
+
+.icono-boton {
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.icono-boton--verde { color: #3a9d3a; }
+.icono-boton--naranja { color: #f08a24; }
+
+.icono-boton:focus-visible {
+  outline: 2px solid var(--azul-panel);
+  outline-offset: 2px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 720px) {
+  .materia__datos { grid-template-columns: 1fr; }
+  .materia__datos dd { margin-bottom: 6px; }
+  #cuerpo-evaluaciones { overflow-x: auto; }
+  .tabla { min-width: 640px; }
+}

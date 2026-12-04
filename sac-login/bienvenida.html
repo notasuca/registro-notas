@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Registro de Notas</title>
+  <link rel="icon" type="image/png" href="img/logo-uca-pie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/sesion.js"></script>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="barra">
+    <a class="barra__marca" href="bienvenida.html">
+      <img src="img/icono-titulo.png" alt="" width="20" height="23">
+      <span>Sistema de Registro de Notas</span>
+    </a>
+
+    <div class="usuario">
+      <button type="button" class="usuario__boton" id="boton-usuario" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario">
+        <svg class="usuario__icono" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path fill="currentColor" d="M1 1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm1 2v2h3V3H2zm4 0v2h4V3H6zM2 6v2h3V6H2zm4 0v2h4V6H6z"/>
+        </svg>
+        <span id="nombre-usuario"></span>
+        <svg class="usuario__flecha" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" d="M1 1l3.5 3.5L8 1"/>
+        </svg>
+      </button>
+
+      <ul class="usuario__menu" id="menu-usuario" hidden>
+        <li><button type="button" id="cerrar-sesion">Cerrar sesión</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Menú principal -->
+  <nav class="menu" aria-label="Menú principal">
+    <img src="img/logo-nav.png" alt="Universidad Centroamericana José Simeón Cañas" class="menu__logo" width="25" height="32">
+    <ul class="menu__lista">
+      <li class="menu__item menu__item--submenu">
+        <a href="#" class="menu__enlace" id="enlace-consulta" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-consulta">Consulta de notas</a>
+        <ul class="submenu" id="submenu-consulta">
+          <li><a href="consultaNotas.html">Consultar notas</a></li>
+        </ul>
+      </li>
+      <li class="menu__item"><a href="#" class="menu__enlace">Solicitudes</a></li>
+      <li class="menu__item"><a href="#" class="menu__enlace">Ayuda</a></li>
+    </ul>
+  </nav>
+
+  <main class="pagina">
+
+    <!-- Migas de pan -->
+    <nav class="migas" aria-label="Ruta de navegación">
+      <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true">
+        <path fill="currentColor" d="M8 0L0 7h2.2v7H6.4V9.2h3.2V14h4.2V7H16L8 0z"/>
+      </svg>
+      <a href="bienvenida.html">Inicio</a>
+    </nav>
+
+    <!-- Frase -->
+    <section class="frase">
+      <img src="img/cuaderno.png" alt="" width="84" height="91" class="frase__imagen">
+      <blockquote class="frase__cuerpo">
+        <p class="frase__texto">“Enseñar exige respeto a la autonomía del ser del educando.”</p>
+        <p class="frase__autor">– Paulo Freire</p>
+      </blockquote>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="pie__contenido">
+      <p class="pie__sistema"><a href="bienvenida.html">Sistema de Registro de Notas</a> © 2016</p>
+      <p class="pie__detalle">
+        Unidad de Sistemas de Información<br>
+        unidad.sistemasinformacion@uca.edu.sv
+      </p>
+      <p class="pie__detalle">
+        Universidad Centroamericana José Simeón Cañas – UCA<br>
+        La Libertad, El Salvador, Centroamérica
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+</body>
+</html>

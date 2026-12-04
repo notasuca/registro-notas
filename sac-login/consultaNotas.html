@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultar notas</title>
+  <link rel="icon" type="image/png" href="img/logo-uca-pie.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/consulta.css">
+  <script src="js/sesion.js"></script>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="barra">
+    <a class="barra__marca" href="bienvenida.html">
+      <img src="img/icono-titulo.png" alt="" width="20" height="23">
+      <span>Sistema de Registro de Notas</span>
+    </a>
+
+    <div class="usuario">
+      <button type="button" class="usuario__boton" id="boton-usuario" aria-haspopup="true" aria-expanded="false" aria-controls="menu-usuario">
+        <svg class="usuario__icono" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path fill="currentColor" d="M1 1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm1 2v2h3V3H2zm4 0v2h4V3H6zM2 6v2h3V6H2zm4 0v2h4V6H6z"/>
+        </svg>
+        <span id="nombre-usuario"></span>
+        <svg class="usuario__flecha" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" d="M1 1l3.5 3.5L8 1"/>
+        </svg>
+      </button>
+
+      <ul class="usuario__menu" id="menu-usuario" hidden>
+        <li><button type="button" id="cerrar-sesion">Cerrar sesión</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Menú principal -->
+  <nav class="menu" aria-label="Menú principal">
+    <img src="img/logo-nav.png" alt="Universidad Centroamericana José Simeón Cañas" class="menu__logo" width="25" height="32">
+    <ul class="menu__lista">
+      <li class="menu__item menu__item--submenu">
+        <a href="#" class="menu__enlace" id="enlace-consulta" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-consulta">Consulta de notas</a>
+        <ul class="submenu" id="submenu-consulta">
+          <li><a href="consultaNotas.html" aria-current="page">Consultar notas</a></li>
+        </ul>
+      </li>
+      <li class="menu__item"><a href="#" class="menu__enlace">Solicitudes</a></li>
+      <li class="menu__item"><a href="#" class="menu__enlace">Ayuda</a></li>
+    </ul>
+  </nav>
+
+  <main class="pagina">
+
+    <!-- Migas de pan -->
+    <nav class="migas" aria-label="Ruta de navegación">
+      <a href="bienvenida.html" class="migas__inicio" aria-label="Inicio">
+        <svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true">
+          <path fill="currentColor" d="M8 0L0 7h2.2v7H6.4V9.2h3.2V14h4.2V7H16L8 0z"/>
+        </svg>
+      </a>
+      <a href="#">Consulta de notas</a>
+      <span class="migas__separador" aria-hidden="true">›</span>
+      <span aria-current="page">Consultar notas</span>
+    </nav>
+
+    <h2 class="consulta__titulo">Consultar notas</h2>
+
+    <!-- Estudiante y periodo -->
+    <section class="estudiante" aria-label="Datos del estudiante">
+      <p class="estudiante__nombre">
+        00190621 - ANA MARIA MEJIA VIGIL<br>
+        1080 - LICENCIATURA EN PSICOLOGÍA
+      </p>
+      <label for="periodo" class="visualmente-oculto">Periodo académico</label>
+      <select id="periodo" class="estudiante__periodo">
+        <option>02/2026-Pregrado UCA</option>
+      </select>
+    </section>
+
+    <!-- Aviso informativo -->
+    <aside class="aviso-info" aria-label="Información sobre el cálculo de notas">
+      <p>
+        <svg class="icono-aviso" width="13" height="12" viewBox="0 0 13 12" aria-hidden="true"><path fill="currentColor" d="M6.5 0C2.9 0 0 2.2 0 5c0 1.5.9 2.9 2.2 3.8L1.6 12l3.2-1.6c.5.1 1.1.2 1.7.2 3.6 0 6.5-2.2 6.5-5S10.1 0 6.5 0z"/></svg>
+        El método de cálculo de nota para subevaluaciones aparecerá al final del nombre de la evaluación representado por un icono:
+        <strong>Porcentaje</strong> <span class="ico ico--verde" aria-hidden="true">%</span>,
+        <strong>Promedio</strong> <span class="ico ico--azul" aria-hidden="true">⚖&#xFE0E;</span>,
+        <strong>Eliminar nota mínima y promediar</strong> <span class="ico ico--rojo" aria-hidden="true">✖</span><span class="ico ico--azul" aria-hidden="true">⚖&#xFE0E;</span>.
+      </p>
+      <p>
+        <svg class="icono-aviso" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="currentColor"/><rect x="5.25" y="5" width="1.5" height="4.2" fill="#d9edf6"/><circle cx="6" cy="3.2" r=".9" fill="#d9edf6"/></svg>
+        En el caso de las evaluaciones (“Tareas”, por ejemplo) cuyo promedio se calcula luego de eliminar la subevaluación (“Tarea 1”, “Tarea 2”, “Tarea 3”...) con la nota más baja, dicho promedio se recalcula luego de que el profesor registra la nota de cada subevaluación. Por tanto, el promedio puede bajar o subir dependiendo de la nueva subevaluación registrada.
+      </p>
+      <p>
+        <svg class="icono-aviso" width="13" height="12" viewBox="0 0 13 12" aria-hidden="true"><path fill="currentColor" d="M6.5 0C2.9 0 0 2.2 0 5c0 1.5.9 2.9 2.2 3.8L1.6 12l3.2-1.6c.5.1 1.1.2 1.7.2 3.6 0 6.5-2.2 6.5-5S10.1 0 6.5 0z"/></svg>
+        El nombre de las evaluaciones definidas como tipo <strong>Subevaluación</strong> serán acompañadas por el icono <span class="ico ico--azul" aria-hidden="true">⚑&#xFE0E;</span> y las del tipo <strong>Criterio de evaluación</strong> por el icono <span class="ico ico--naranja" aria-hidden="true">⚑&#xFE0E;</span>.
+      </p>
+    </aside>
+
+    <!-- Asignatura 1 -->
+    <article class="curso" aria-label="010145 MÉTODOS ESTADÍSTICOS PARA LAS CIENCIAS SOCIALES">
+
+      <section class="materia" aria-label="Profesor y materia">
+        <dl class="materia__datos">
+          <dt>Profesor:</dt>
+          <dd>QU01981 ZULEYMA CAROLINA QUIJANO DE ROSALES</dd>
+
+          <dt>Materia:</dt>
+          <dd>
+            010145 MÉTODOS ESTADÍSTICOS PARA LAS CIENCIAS SOCIALES &nbsp;-&nbsp; Sección 02
+          <a href="#" class="materia__planificacion">
+            Planificación de asignatura
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M5 0h2v5h2.5L6 9 2.5 5H5V0zM0 10h12v2H0v-2z"/></svg>
+          </a>
+          </dd>
+        </dl>
+      </section>
+
+      <section class="evaluaciones">
+        <h3 class="evaluaciones__encabezado">
+          <button type="button" class="evaluaciones__boton" aria-expanded="true" aria-controls="cuerpo-evaluaciones-1">
+            <span>Evaluaciones de la asignatura-sección</span>
+            <svg class="evaluaciones__flecha" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2" d="M1 7l5-5 5 5"/>
+            </svg>
+          </button>
+        </h3>
+
+        <div id="cuerpo-evaluaciones-1">
+          <table class="tabla">
+            <colgroup>
+              <col class="col-evaluacion">
+              <col class="col-ponderacion">
+              <col class="col-fecha">
+              <col class="col-nota">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Evaluación</th>
+                <th scope="col">Ponderación (%)</th>
+                <th scope="col">Fecha realización</th>
+                <th scope="col">Nota</th>
+              </tr>
+              <tr class="tabla__filtros">
+              <td><div class="filtro"><input type="text" data-col="0" aria-label="Filtrar por evaluación"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de evaluación">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="1" aria-label="Filtrar por ponderación"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de ponderación">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="2" aria-label="Filtrar por fecha"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de fecha">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="3" aria-label="Filtrar por nota"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de nota">x</button></div></td>
+              </tr>
+            </thead>
+            <tbody>
+            <tr><td>Caso de aplicación 1</td><td>10.0</td><td>26/08/2026</td><td>8.5</td></tr>
+            <tr><td>Primera Evaluación Parcial</td><td>20.0</td><td>14/09/2026</td><td>9.2</td></tr>
+            <tr><td>Caso de aplicación 2</td><td>10.0</td><td>07/10/2026</td><td>8.7</td></tr>
+            <tr><td>Segunda Evaluación Parcial</td><td>25.0</td><td>26/10/2026</td><td>9.5</td></tr>
+            <tr><td>Práctica de SPSS</td><td>10.0</td><td>17/11/2026</td><td>8.8</td></tr>
+            <tr><td>Evaluación Final</td><td>25.0</td><td>30/11/2026</td><td></td></tr>
+            </tbody>
+            <tfoot>
+              <tr class="tabla__final">
+                <td></td>
+                <td></td>
+                <th scope="row">Nota final:</th>
+                <td>7.45</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="evaluaciones__pie">
+            <button type="button" class="icono-boton icono-boton--verde" aria-label="Actualizar">↻</button>
+            <span class="evaluaciones__separador" aria-hidden="true"></span>
+            <button type="button" class="icono-boton icono-boton--naranja" aria-label="Recalcular">↻</button>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- Asignatura 2 -->
+    <article class="curso" aria-label="090222 BASES BIOLÓGICAS DEL COMPORTAMIENTO I">
+
+      <section class="materia" aria-label="Profesor y materia">
+        <dl class="materia__datos">
+          <dt>Profesor:</dt>
+          <dd>RA03941 JOHANNA ALEXANDRA RAMIREZ ESCRICH</dd>
+
+          <dt>Materia:</dt>
+          <dd>
+            090222 BASES BIOLÓGICAS DEL COMPORTAMIENTO I &nbsp;-&nbsp; Sección 03
+          </dd>
+        </dl>
+      </section>
+
+      <section class="evaluaciones">
+        <h3 class="evaluaciones__encabezado">
+          <button type="button" class="evaluaciones__boton" aria-expanded="true" aria-controls="cuerpo-evaluaciones-2">
+            <span>Evaluaciones de la asignatura-sección</span>
+            <svg class="evaluaciones__flecha" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2" d="M1 7l5-5 5 5"/>
+            </svg>
+          </button>
+        </h3>
+
+        <div id="cuerpo-evaluaciones-2">
+          <table class="tabla">
+            <colgroup>
+              <col class="col-evaluacion">
+              <col class="col-ponderacion">
+              <col class="col-fecha">
+              <col class="col-nota">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Evaluación</th>
+                <th scope="col">Ponderación (%)</th>
+                <th scope="col">Fecha realización</th>
+                <th scope="col">Nota</th>
+              </tr>
+              <tr class="tabla__filtros">
+              <td><div class="filtro"><input type="text" data-col="0" aria-label="Filtrar por evaluación"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de evaluación">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="1" aria-label="Filtrar por ponderación"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de ponderación">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="2" aria-label="Filtrar por fecha"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de fecha">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="3" aria-label="Filtrar por nota"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de nota">x</button></div></td>
+              </tr>
+            </thead>
+            <tbody>
+            <tr><td>Laboratorio 1</td><td>4.0</td><td>29/08/2026</td><td>2.50</td></tr>
+            <tr><td>Laboratorio 2</td><td>4.0</td><td>05/09/2026</td><td>6.50</td></tr>
+            <tr><td>Primera examen Parcial</td><td>20.0</td><td>21/09/2026</td><td>8.75</td></tr>
+            <tr><td>Laboratorio 3</td><td>4.0</td><td>03/10/2026</td><td>7.70</td></tr>
+            <tr><td>Laboratorio 4</td><td>4.0</td><td>10/10/2026</td><td>8.90</td></tr>
+            <tr><td>Segunda Evaluación Parcial</td><td>20.0</td><td>28/10/2026</td><td>7.30</td></tr>
+            <tr><td>Laboratorio 5</td><td>4.0</td><td>09/11/2026</td><td>8.97</td></tr>
+            <tr><td>Tarea ex aula</td><td>20.0</td><td>18/11/2026</td><td>9.50</td></tr>
+            <tr><td>Evaluación Final</td><td>20.0</td><td>27/11/2026</td><td></td></tr>
+            </tbody>
+            <tfoot>
+              <tr class="tabla__final">
+                <td></td>
+                <td></td>
+                <th scope="row">Nota final:</th>
+                <td>6.68</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="evaluaciones__pie">
+            <button type="button" class="icono-boton icono-boton--verde" aria-label="Actualizar">↻</button>
+            <span class="evaluaciones__separador" aria-hidden="true"></span>
+            <button type="button" class="icono-boton icono-boton--naranja" aria-label="Recalcular">↻</button>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- Asignatura 3 -->
+    <article class="curso" aria-label="090221 TEORÍAS Y SISTEMAS PSICOLÓGICOS">
+
+      <section class="materia" aria-label="Profesor y materia">
+        <dl class="materia__datos">
+          <dt>Profesor:</dt>
+          <dd>CA02631 SUSANA LUCIA CANO</dd>
+
+          <dt>Materia:</dt>
+          <dd>
+            090221 TEORÍAS Y SISTEMAS PSICOLÓGICOS &nbsp;-&nbsp; Sección 02
+          </dd>
+        </dl>
+      </section>
+
+      <section class="evaluaciones">
+        <h3 class="evaluaciones__encabezado">
+          <button type="button" class="evaluaciones__boton" aria-expanded="true" aria-controls="cuerpo-evaluaciones-3">
+            <span>Evaluaciones de la asignatura-sección</span>
+            <svg class="evaluaciones__flecha" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2" d="M1 7l5-5 5 5"/>
+            </svg>
+          </button>
+        </h3>
+
+        <div id="cuerpo-evaluaciones-3">
+          <table class="tabla">
+            <colgroup>
+              <col class="col-evaluacion">
+              <col class="col-ponderacion">
+              <col class="col-fecha">
+              <col class="col-nota">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Evaluación</th>
+                <th scope="col">Ponderación (%)</th>
+                <th scope="col">Fecha realización</th>
+                <th scope="col">Nota</th>
+              </tr>
+              <tr class="tabla__filtros">
+              <td><div class="filtro"><input type="text" data-col="0" aria-label="Filtrar por evaluación"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de evaluación">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="1" aria-label="Filtrar por ponderación"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de ponderación">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="2" aria-label="Filtrar por fecha"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de fecha">x</button></div></td>
+              <td><div class="filtro"><input type="text" data-col="3" aria-label="Filtrar por nota"><button type="button" class="filtro__limpiar" aria-label="Limpiar filtro de nota">x</button></div></td>
+              </tr>
+            </thead>
+            <tbody>
+            <tr><td>Primera Evaluación Parcial</td><td>20.0</td><td>08/09/2026</td><td>9.80</td></tr>
+            <tr><td>Infografía <span class="ico ico--verde" aria-hidden="true">%</span></td><td>15.0</td><td>24/09/2026</td><td>8.84</td></tr>
+            <tr class="fila--sub"><td>Infografía impresa <span class="ico ico--azul" aria-hidden="true">⚑&#xFE0E;</span></td><td>50.0</td><td>24/09/2026</td><td>9.67</td></tr>
+            <tr class="fila--sub"><td>Defensa individual infografía <span class="ico ico--azul" aria-hidden="true">⚑&#xFE0E;</span></td><td>50.0</td><td>01/10/2026</td><td>8.00</td></tr>
+            <tr><td>Segunda Evaluación Parcial</td><td>25.0</td><td>20/10/2026</td><td>8.75</td></tr>
+            <tr><td>Discusión Mujeres en la Psicología <span class="ico ico--verde" aria-hidden="true">%</span></td><td>15.0</td><td>05/11/2026</td><td>9.50</td></tr>
+            <tr class="fila--sub"><td>Discusión Mujeres en la Psicología <span class="ico ico--azul" aria-hidden="true">⚑&#xFE0E;</span></td><td>50.0</td><td>05/11/2026</td><td>8.74</td></tr>
+            <tr class="fila--sub"><td>Discusión oral Mujeres en la Psicología <span class="ico ico--azul" aria-hidden="true">⚑&#xFE0E;</span></td><td>50.0</td><td>12/11/2026</td><td>8.00</td></tr>
+            <tr><td>Evaluación Final</td><td>25.0</td><td>25/11/2026</td><td></td></tr>
+            </tbody>
+            <tfoot>
+              <tr class="tabla__final">
+                <td></td>
+                <td></td>
+                <th scope="row">Nota final:</th>
+                <td>7.92</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="evaluaciones__pie">
+            <button type="button" class="icono-boton icono-boton--verde" aria-label="Actualizar">↻</button>
+            <span class="evaluaciones__separador" aria-hidden="true"></span>
+            <button type="button" class="icono-boton icono-boton--naranja" aria-label="Recalcular">↻</button>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <div class="pie__contenido">
+      <p class="pie__sistema"><a href="bienvenida.html">Sistema de Registro de Notas</a> © 2016</p>
+      <p class="pie__detalle">
+        Unidad de Sistemas de Información<br>
+        unidad.sistemasinformacion@uca.edu.sv
+      </p>
+      <p class="pie__detalle">
+        Universidad Centroamericana José Simeón Cañas – UCA<br>
+        La Libertad, El Salvador, Centroamérica
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/consulta.js"></script>
+</body>
+</html>
